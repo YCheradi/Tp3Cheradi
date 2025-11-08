@@ -12,8 +12,8 @@ import jakarta.ws.rs.core.Response;
     public class HelloResource {
         @GET
         @Produces("text/plain")
-        public String hello() {
-            return "Hello, World!";
+        public Response hello() {
+            return Response.ok("Hello, World!").build();
         }
 
         @GET
