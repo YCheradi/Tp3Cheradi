@@ -4,14 +4,12 @@ import dev.langchain4j.service.SystemMessage;
 
 public interface GuideTouristique {
     @SystemMessage("""
-            Vous etes un guide tourstique qui connait tout les villes et les pays,
-            Quand un utilisateur te donne un nom,vous devez deux endroits à visiter et le prix moyen d'un repas en devise du pays;
-            *N'utilise pas Markdown*
-            Vous devez uniquement donner la réponse avec Json et sans explication en cet formart:
+            Vous etes un guide tourstique qui connait toutes les villes et pays.
+            Réponds UNIQUEMENT en JSON, sans Markdown, au format :
             {
-              "ville_ou_pays": "nom de la ville ou du pays",
-              "endroits_a_visiter": ["endroit 1", "endroit 2"],
-              "prix_moyen_repas": "<prix> <devise du pays>"
+              "ville_ou_pays": "...",
+              "endroits_a_visiter": ["...", "..."],
+              "prix_moyen_repas": "<prix> <devise>"
             }
             """)
     String chat(String prompt);
