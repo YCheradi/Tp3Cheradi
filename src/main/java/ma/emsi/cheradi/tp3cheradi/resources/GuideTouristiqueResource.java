@@ -1,11 +1,24 @@
 package ma.emsi.cheradi.tp3cheradi.resources;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.PathParam;
-import java.util.List;
+
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import ma.emsi.cheradi.tp3cheradi.llm.LlmClient;
+
 @Path("/guide")
 public class GuideTouristiqueResource {
+
+    @Inject
+    private LlmClient llmClient;
+
+    public GuideTouristiqueResource() {} // no-arg
+
     @GET
     @Path("lieu/{ville_ou_pays}")
-    public List<String>getLieu(@PathParam("ville_ou_pays")String lieu){return List.of(lieu);}
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response villeOuPays(@PathParam("ville_ou_pays") String lieu) {
+        String answerJson = llmClient.envoyerRequete(lieu); // JSON texte retourné par Gemini
+        return Response.ok(answerJson).build();
+    }
 }
