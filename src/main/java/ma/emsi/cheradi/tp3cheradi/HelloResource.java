@@ -6,18 +6,21 @@ import jakarta.ws.rs.Produces;
 
 import jakarta.ws.rs.PathParam;
 
-@Path("/hello-world")
-public class HelloResource {
-    @GET
-    @Produces("text/plain")
-    public String hello() {
-        return "Hello, World!";
-    }
+import jakarta.ws.rs.core.Response;
 
-    @GET
-    @Path("personnes/{nom}")
-    @Produces("text/plain")
-    public String helloPersonne(@PathParam("nom") String nom) {
-        return "Hello, " + nom + "!";
+    @Path("/hello-world")
+    public class HelloResource {
+        @GET
+        @Produces("text/plain")
+        public String hello() {
+            return "Hello, World!";
+        }
+
+        @GET
+        @Path("personne/{nom}")
+        @Produces("text/plain")
+        public Response helloPersonne(@PathParam("nom") String nom) {
+            return Response.ok("Hello, " + nom).build();
+        }
+
     }
-}
